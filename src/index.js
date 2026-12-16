@@ -5,10 +5,10 @@ import { describe, recommend } from './core/recommend.js'
 import { renderLimits, renderPicks, renderWhy } from './core/render.js'
 import { en, zh } from './i18n.js'
 
-export const name = 'dsh-pick'
+export const name = '@liuhange/dsh-pick'
 export const inject = ['tools', 'commands']
 
-const SELF = new Set(['dsh-pick', '@liuhange/dsh-pick'])
+const SELF = new Set(['@liuhange/dsh-pick'])
 
 const DEFAULT_CONFIG = {
   profile: 'web',
