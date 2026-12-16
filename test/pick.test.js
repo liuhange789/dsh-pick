@@ -59,7 +59,7 @@ const ERROR_SESSION = [
 ];
 
 test('plugin exposes the DSH contract', () => {
-  assert.equal(name, 'dsh-pick');
+  assert.equal(name, '@liuhange/dsh-pick');
   assert.deepEqual([...inject], ['tools', 'commands']);
 });
 
@@ -93,12 +93,12 @@ test('recommendations exclude what is installed and cap at three', async () => {
     await makePlugin(home, 'dsh-explain');
     await makeSession(home, 'a1', ERROR_SESSION);
     const signals = await collectSignals('web', process.env);
-    const result = recommend(signals, { limit: 3, skip: new Set(['dsh-pick']) });
+    const result = recommend(signals, { limit: 3, skip: new Set(['@liuhange/dsh-pick']) });
     assert.ok(result.recommended.length <= 3);
     assert.ok(!result.recommended.some((entry) => entry.name === 'dsh-explain'), 'installed plugins are not recommended again');
     assert.ok(result.alreadyInstalled.some((entry) => entry.name === 'dsh-explain'));
     assert.ok(result.recommended.every((entry) => entry.reason.length > 10), 'every pick explains itself');
-    assert.ok(!result.recommended.some((entry) => entry.name === 'dsh-pick'));
+    assert.ok(!result.recommended.some((entry) => entry.name === '@liuhange/dsh-pick'));
   } finally {
     if (previous === undefined) delete process.env.DSH_HOME;
     else process.env.DSH_HOME = previous;
@@ -113,7 +113,7 @@ test('an empty machine recommends the guided first run, and an unknown package i
   try {
     const signals = await collectSignals('web', process.env);
     const result = recommend(signals, { limit: 3 });
-    assert.ok(result.recommended.some((entry) => entry.name === 'dsh-first-run'));
+    assert.ok(result.recommended.some((entry) => entry.name === '@liuhange/dsh-first-run'));
     assert.equal(describe('no-such-plugin'), null);
     assert.ok(describe('dsh-clean'));
     assert.equal(describe('dsh-clean').name, '@liuhange/dsh-clean');
