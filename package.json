@@ -1,0 +1,60 @@
+{
+  "name": "@liuhange/dsh-pick",
+  "version": "0.1.0",
+  "description": "Three plugins for what you actually do, not 36,000. Reads your local profile and recent task types, then recommends at most three L5-tested, version-pinned plugins with one sentence on what each unlocks today. No account, no telemetry, no paid ranking.",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "plugins",
+    "recommend",
+    "discovery",
+    "curation",
+    "selection",
+    "registry",
+    "推荐",
+    "选插件"
+  ],
+  "author": "liuhange",
+  "license": "MIT",
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "locale",
+    "README.md",
+    "README.zh.md",
+    "LICENSE",
+    "listing.json"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "prepack": "node scripts/build.mjs",
+    "test": "node scripts/build.mjs && node --test test/*.test.js"
+  },
+  "engines": {
+    "dsh": ">=0.2.2-rc.5 <0.3.0",
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/liuhange789/dsh-pick.git"
+  },
+  "homepage": "https://github.com/liuhange789/dsh-pick#readme",
+  "bugs": {
+    "url": "https://github.com/liuhange789/dsh-pick/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

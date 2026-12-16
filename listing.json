@@ -1,0 +1,38 @@
+{
+  "name": "@liuhange/dsh-pick",
+  "displayName": {
+    "en": "Right Pick",
+    "zh": "该装哪个"
+  },
+  "tagline": {
+    "en": "Three plugins for what you actually do, not 36,000.",
+    "zh": "按你真正在干的事，只推三个"
+  },
+  "description": {
+    "en": "Three plugins for what you actually do, not 36,000. Reads your local profile and recent task types, then recommends at most three L5-tested, version-pinned plugins with one sentence on what each unlocks today. No account, no telemetry, no paid ranking.",
+    "zh": "按你真正在干的事只推三个，而不是三万六千个。读本地 profile 和最近的任务类型，给出最多三个通过 L5 实测、版本钉死的插件，每个一句话说清今天能解锁什么。不要账号、不发遥测、没有付费排名。"
+  },
+  "tags": [
+    "dsh",
+    "plugins",
+    "recommend",
+    "discovery",
+    "curation"
+  ],
+  "tools": [
+    "pick_recommend",
+    "pick_explain"
+  ],
+  "commands": [
+    "pick",
+    "pick-why"
+  ],
+  "install": "dsh plugin --profile web add @liuhange/dsh-pick",
+  "compat": {
+    "dsh": ">=0.2.2-rc.5 <0.3.0",
+    "node": ">=20",
+    "l5": true
+  },
+  "license": "MIT",
+  "price": 0
+}
